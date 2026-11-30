@@ -1,11 +1,6 @@
 ---
-// TODO: replace this inline SVG with the real logo file when the owner provides it.
+import { BASE_PATH } from '../config';
 const { size = 40 } = Astro.props;
+const src = `${BASE_PATH.replace(/\/$/, '')}/logo.png`;
 ---
-<svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-  <circle cx="24" cy="24" r="23" fill="#fff" stroke="#f3e1dd" stroke-width="1.5" />
-  <g fill="none" stroke="#b90039" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M24 16.5v17" />
-    <path d="M24 16.5c-3-2.2-6.6-2.8-10.5-2v17c3.9-.8 7.5-.2 10.5 2 3-2.2 6.6-2.8 10.5-2v-17c-3.9-.8-7.5-.2-10.5 2z" />
-  </g>
-</svg>
+<img src={src} width={size} height={size} alt="" aria-hidden="true" decoding="async" style="border-radius:50%" />

@@ -66,7 +66,7 @@ Podemos atualizar estes Termos. Mudaremos a data acima e, em mudanças relevante
 
 ## 16. Lei aplicável
 
-Estes Termos são regidos pelas leis de **[COUNTRY / GOVERNING LAW]**, sem considerar regras de conflito de leis, e as disputas serão tratadas pelos tribunais desse local, exceto quando a lei de defesa do consumidor garantir a você o direito de usar os tribunais do seu próprio país.
+Estes Termos são regidos pelas leis do **[COUNTRY / GOVERNING LAW]**, sem considerar regras de conflito de leis, e as disputas serão tratadas pelos tribunais desse local, exceto quando a lei de defesa do consumidor garantir a você o direito de usar os tribunais do seu próprio país.
 
 ## 17. Contato
 

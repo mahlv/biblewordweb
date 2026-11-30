@@ -34,7 +34,7 @@ Needs Node 20.3+ / 22 (Astro 5).
 - `SITE_URL`: public domain (default `https://bibleword.example`). Also update the `Sitemap:` line in `public/robots.txt`.
 - `APP_STORE_URL`: leave empty until the iOS app is live (the App Store button is hidden while empty).
 - `GOOGLE_PLAY_URL` is already set.
-- Real logo: replace `src/components/Logo.astro` and `public/favicon.svg` (and re-run `pnpm assets`, edit `scripts/make-assets.mjs`).
+- Logo: replace `public/assets/bw-logo.png` (square, 1024px) and run `pnpm assets`. It regenerates the circular header logo, favicons, app icons and `og.png`.
 - Phone screenshots: see `public/screenshots/README.md` (the hero phone is currently drawn in HTML/CSS).
 
 The legal Markdown keeps the bracketed tokens; a build-time plugin (`src/plugins/legal-placeholders.ts`) swaps in the config values. Other bracketed notes inside the legal texts (`[CONFIRM ...]`, `[24]`, `[USD 50]`) are part of the supplied text and must be resolved by the owner by editing those Markdown files before publishing.

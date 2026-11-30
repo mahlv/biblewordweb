@@ -14,7 +14,7 @@ const meta = t.meta[doc];
   <div class="container prose-page">
     <article class="prose">
       <h1>{h1}</h1>
-      <p class="updated">{t.legal.lastUpdated} {EFFECTIVE_DATE}</p>
+      <p class="updated">{t.legal.lastUpdated} {EFFECTIVE_DATE[lang]}</p>
       <nav class="toc" aria-label={t.a11y.tableOfContents}>
         <h2>{t.a11y.toc}</h2>
         <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: update to the real domain (keep in sync with SITE_URL in src/config.ts)
+Sitemap: https://bibleword.example/sitemap-index.xml

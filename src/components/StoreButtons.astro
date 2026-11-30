@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+import { GOOGLE_PLAY_URL, APP_STORE_URL } from '../config';
+import type { Dict } from '../i18n/en';
+const { t } = Astro.props as { t: Dict };
+---
+<a class="btn btn--primary" href={GOOGLE_PLAY_URL} rel="noopener">
+  <Icon name="play" size={22} fill /> {t.hero.ctaPlay}
+</a>
+{APP_STORE_URL && (
+  <a class="btn btn--ghost" href={APP_STORE_URL} rel="noopener">{t.hero.ctaStore}</a>
+)}

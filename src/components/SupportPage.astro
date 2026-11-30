@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { getDict, pagePath, type Lang } from '../i18n';
+import { CONTACT_EMAIL } from '../config';
+const { lang } = Astro.props as { lang: Lang };
+const t = getDict(lang);
+const s = t.support;
+const mail = (subject: string) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
+---
+<Base lang={lang} page="support" title={t.meta.support.title} description={t.meta.support.description}>
+  <div class="container prose-page">
+    <article class="prose">
+      <h1>{s.h1}</h1>
+      <p>{s.intro}</p>
+
+      <h2 id="contact">{s.contactTitle}</h2>
+      <p>{s.contactText} <a href={mail(s.contactSubject)}>{CONTACT_EMAIL}</a>.</p>
+
+      <h2 id="delete-data">{s.deleteTitle}</h2>
+      <p>{s.deleteText} <a href={mail(s.deleteSubject)}>{CONTACT_EMAIL}</a> {s.deleteSubjectIntro} <strong>“{s.deleteSubject}”</strong>.</p>
+      <h3>{s.findTitle}</h3>
+      <p>{s.findText}</p>
+      <ul>{s.findItems.map((i) => <li>{i}</li>)}</ul>
+      <p>{s.findNote}</p>
+      <h3>{s.timeTitle}</h3>
+      <p>{s.timeText}</p>
+
+      <h2 id="in-app">{s.inAppTitle}</h2>
+      <ul>{s.inAppItems.map((i) => <li><strong>{i.b}</strong> {i.t}</li>)}</ul>
+
+      <h2 id="subscription">{s.subTitle}</h2>
+      <p>{s.subText}</p>
+
+      <h2 id="more">{s.moreTitle}</h2>
+      <ul>
+        <li><a href={pagePath(lang, 'privacy')}>{s.privacyLink}</a></li>
+        <li><a href={pagePath(lang, 'terms')}>{s.termsLink}</a></li>
+      </ul>
+    </article>
+  </div>
+</Base>

@@ -1,0 +1,7 @@
+---
+import SupportPage from '../../components/SupportPage.astro';
+import { otherLangs, type Lang } from '../../i18n';
+export const getStaticPaths = () => otherLangs.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+---
+<SupportPage lang={lang} />

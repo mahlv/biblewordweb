@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { getDict, type Lang } from '../i18n';
+import { legalDocs } from '../i18n/legal';
+import { EFFECTIVE_DATE } from '../config';
+const { lang, doc } = Astro.props as { lang: Lang; doc: 'privacy' | 'terms' };
+const t = getDict(lang);
+const { Content, getHeadings } = legalDocs[lang][doc];
+const toc = getHeadings().filter((h) => h.depth === 2);
+const h1 = doc === 'privacy' ? t.legal.privacyTitle : t.legal.termsTitle;
+const meta = t.meta[doc];
+---
+<Base lang={lang} page={doc} title={meta.title} description={meta.description}>
+  <div class="container prose-page">
+    <article class="prose">
+      <h1>{h1}</h1>
+      <p class="updated">{t.legal.lastUpdated} {EFFECTIVE_DATE}</p>
+      <nav class="toc" aria-label={t.a11y.tableOfContents}>
+        <h2>{t.a11y.toc}</h2>
+        <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </nav>
+      <Content />
+    </article>
+  </div>
+</Base>

@@ -1,0 +1,21 @@
+---
+const paths: Record<string, string> = {
+  book: 'M12 7c-2-1.5-4.6-2-7-1.4v12c2.4-.6 5-.1 7 1.4 2-1.5 4.6-2 7-1.4v-12C16.6 5 14 5.5 12 7zM12 7v12',
+  mic: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6',
+  pray: 'M12 21c-4-3-7-6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4-3 7-7 10z',
+  search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',
+  verse: 'M4 20h4l10-10-4-4L4 16v4zM13 7l4 4M4 21h16',
+  sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5',
+  journal: 'M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6zM6 3v18M10 8h6M10 12h6',
+  wall: 'M4 5h16v11H9l-5 4V5zM8 9h8M8 12h5',
+  widget: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  haptics: 'M8 6v12M4 9v6M16 6v12M20 9v6M12 3v18',
+  play: 'M7 4.5v15l13-7.5z',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+};
+const { name, size = 26, fill = false } = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+  fill={fill ? 'currentColor' : 'none'} stroke={fill ? 'none' : 'currentColor'} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d={paths[name]} />
+</svg>

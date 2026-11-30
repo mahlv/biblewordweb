@@ -1,0 +1,38 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { getDict, langs, pagePath, type Lang, type PageKey } from '../i18n';
+import { GOOGLE_PLAY_URL } from '../config';
+const { lang, page } = Astro.props as { lang: Lang; page: PageKey };
+const t = getDict(lang);
+const home = pagePath(lang);
+const links = [
+  { href: `${home}#${t.features.id}`, label: t.nav.features },
+  { href: `${home}#${t.how.id}`, label: t.nav.how },
+  { href: `${home}#${t.pricing.id}`, label: t.nav.pricing },
+  { href: `${home}#${t.faq.id}`, label: t.nav.faq },
+];
+---
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href={home}><Logo /> <span>Bible Word</span></a>
+    <nav class="nav" aria-label={t.a11y.mainNav}>
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <div class="header-actions">
+      <nav class="lang" aria-label={t.a11y.language}>
+        {langs.map((l) => (
+          <a href={pagePath(l, page)} hreflang={getDict(l).htmlLang} lang={getDict(l).htmlLang} aria-current={l === lang ? 'true' : undefined}>{getDict(l).short}</a>
+        ))}
+      </nav>
+      <a class="btn btn--primary btn--sm header-cta" href={GOOGLE_PLAY_URL} rel="noopener">{t.nav.getApp}</a>
+      <details class="menu">
+        <summary aria-label={t.a11y.menu}><Icon name="menu" /></summary>
+        <div class="menu-panel">
+          {links.map((l) => <a href={l.href}>{l.label}</a>)}
+          <a href={GOOGLE_PLAY_URL} rel="noopener"><strong>{t.nav.getApp}</strong></a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

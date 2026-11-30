@@ -1,0 +1,211 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import StoreButtons from './StoreButtons.astro';
+import { getDict, pagePath, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const t = getDict(lang);
+const featureIcons: Record<string, string> = {
+  reader: 'book', search: 'search', verse: 'verse', daily: 'sun', record: 'mic',
+  journal: 'journal', wall: 'wall', widget: 'widget', haptics: 'haptics',
+};
+const pillarIcons: Record<string, string> = { read: 'book', record: 'mic', pray: 'pray' };
+// TODO: add a social-proof strip here only when real ratings / install counts are provided. Never fabricate.
+---
+<Base lang={lang} page="" title={t.meta.home.title} description={t.meta.home.description} jsonLd>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <div>
+        <span class="eyebrow">{t.hero.badge}</span>
+        <h1 id="hero-title"><span>{t.hero.title}</span></h1>
+        <p class="lead">{t.hero.subtitle}</p>
+        <div class="cta-row">
+          <StoreButtons t={t} />
+          <a class="btn btn--ghost" href={`#${t.how.id}`}>{t.hero.ctaHow}</a>
+        </div>
+        <p class="note">{t.hero.note}</p>
+      </div>
+      <div class="phone" role="img" aria-label={t.hero.phoneLabel}>
+        <div class="phone-screen" aria-hidden="true">
+          <div class="phone-bar"><span>{t.hero.phoneBook}</span><span class="pill">{t.hero.phoneVersion}</span></div>
+          <div class="phone-title">{t.hero.phoneBook}</div>
+          {t.hero.phoneVerses.map((v) => (
+            <p class={`phone-verse${v.hl ? ' hl' : ''}`} lang="en"><sup>{v.n}</sup>{v.t}</p>
+          ))}
+          <div class="phone-tabs">{t.hero.phoneTabs.map((x) => <span>{x}</span>)}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillars -->
+  <section class="section section--alt" aria-labelledby="pillars-title">
+    <div class="container">
+      <div class="section-head"><div class="rule"></div><h2 id="pillars-title">{t.pillars.title}</h2></div>
+      <div class="pillars">
+        {t.pillars.items.map((p) => (
+          <div class="card">
+            <div class="icon"><Icon name={pillarIcons[p.key]} /></div>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id={t.features.id} aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-head"><div class="rule"></div><h2 id="features-title">{t.features.title}</h2><p>{t.features.intro}</p></div>
+      <div class="grid grid--3">
+        {t.features.items.map((f) => (
+          <article class="card">
+            <div class="icon"><Icon name={featureIcons[f.key]} /></div>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- How the AI study works -->
+  <section class="section section--alt" id={t.how.id} aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head"><div class="rule"></div><h2 id="how-title">{t.how.title}</h2><p>{t.how.intro}</p></div>
+      <ol class="steps">
+        {t.how.steps.map((s) => (<li><h3>{s.title}</h3><p>{s.text}</p></li>))}
+      </ol>
+      <article class="card example" aria-labelledby="example-title">
+        <span class="eyebrow tag">{t.how.exampleLabel}</span>
+        <h3 id="example-title">{t.how.example.title}</h3>
+        <h4>{t.how.example.themeLabel}</h4>
+        <p>{t.how.example.theme}</p>
+        <h4>{t.how.example.pointsLabel}</h4>
+        <ul>{t.how.example.points.map((p) => <li>{p}</li>)}</ul>
+        <h4>{t.how.example.scripturesLabel}</h4>
+        <ul class="chips">{t.how.example.scriptures.map((s) => <li class="chip">{s}</li>)}</ul>
+        <h4>{t.how.example.applicationsLabel}</h4>
+        <ul>{t.how.example.applications.map((p) => <li>{p}</li>)}</ul>
+        <h4>{t.how.example.quoteLabel}</h4>
+        <blockquote class="quote">{t.how.example.quote}</blockquote>
+        <p class="fineprint">{t.how.exampleNote}</p>
+      </article>
+      <p class="fineprint">{t.how.disclaimer} {t.how.consent}</p>
+    </div>
+  </section>
+
+  <!-- Prayer Wall -->
+  <section class="section" aria-labelledby="wall-title">
+    <div class="container split">
+      <div>
+        <div class="rule"></div>
+        <h2 id="wall-title">{t.wall.title}</h2>
+        <p>{t.wall.intro}</p>
+        <div class="points">
+          {t.wall.points.map((p) => (<div><h3>{p.title}</h3><p>{p.text}</p></div>))}
+        </div>
+        <p class="fineprint" style="margin-left:0">{t.wall.note}</p>
+      </div>
+      <div aria-label={t.wall.mock.label} role="group">
+        {t.wall.mock.cards.map((c) => (
+          <div class="card wall-card">
+            <div class="meta"><span class="kind">{c.kind}</span><span>{c.who} · {t.wall.mock.label}</span></div>
+            <p>{c.text}</p>
+            <span class="amen">🙏 {c.amen}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Widget -->
+  <section class="section section--alt" aria-labelledby="widget-title">
+    <div class="container split">
+      <div class="widget-mock" role="img" aria-label={t.widget.mockLabel}>
+        <p lang="en">{t.widget.mockVerse}</p>
+        <small>{t.widget.mockRef}</small>
+      </div>
+      <div>
+        <div class="rule"></div>
+        <h2 id="widget-title">{t.widget.title}</h2>
+        <p>{t.widget.text}</p>
+        <ul class="ticks">{t.widget.items.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Languages & versions -->
+  <section class="section" id={t.versions.id} aria-labelledby="languages-title">
+    <div class="container">
+      <div class="section-head"><div class="rule"></div><h2 id="languages-title">{t.versions.title}</h2><p>{t.versions.intro}</p></div>
+      <h3 class="subhead">{t.versions.appLanguagesTitle}</h3>
+      <ul class="chips">{t.versions.appLanguages.map((l) => <li class="chip">{l}</li>)}</ul>
+      <h3 class="subhead">{t.versions.versionsTitle}</h3>
+      <div class="vgrid">
+        {t.versions.groups.map((g) => (
+          <div class="card">
+            <h3>{g.lang}</h3>
+            <ul>{g.list.map((v) => <li class="chip">{v}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section section--alt" id={t.pricing.id} aria-labelledby="pricing-title">
+    <div class="container">
+      <div class="section-head center"><div class="rule center"></div><h2 id="pricing-title">{t.pricing.title}</h2><p>{t.pricing.intro}</p></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="pricing-title">
+        <table class="compare">
+          <thead><tr><th scope="col">{t.pricing.colFeature}</th><th scope="col">{t.pricing.colFree}</th><th scope="col" class="prem">{t.pricing.colPremium}</th></tr></thead>
+          <tbody>
+            {t.pricing.rows.map((r) => (
+              <tr>
+                <th scope="row">{r.label}</th>
+                {[r.free, r.premium].map((v) => (
+                  <td>
+                    {typeof v === 'string' ? <strong>{v}</strong>
+                      : v ? <span class="yes" aria-label={t.pricing.yes}>✓</span>
+                      : <span class="no" aria-label={t.pricing.no}>—</span>}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="billing">
+        <h3>{t.pricing.billingTitle}</h3>
+        <ul>{t.pricing.billing.map((b) => <li>{b}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id={t.faq.id} aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head center"><div class="rule center"></div><h2 id="faq-title">{t.faq.title}</h2></div>
+      <div class="faq">
+        {t.faq.items.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}{f.link && <> <a href={pagePath(lang, 'support')}>{t.faq.supportLink}</a></>}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="container" aria-labelledby="cta-title">
+    <div class="cta">
+      <h2 id="cta-title">{t.cta.title}</h2>
+      <p>{t.cta.text}</p>
+      <div class="cta-row"><StoreButtons t={t} /></div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { getDict, langs, pagePath } from '../i18n';
+const t = getDict('en');
+---
+<Base lang="en" page="" title={t.meta.notFound.title} description={t.meta.notFound.description} noindex single>
+  <div class="container prose-page">
+    <div class="prose">
+      {langs.map((l) => (
+        <section lang={getDict(l).htmlLang}>
+          {l === 'en' ? <h1>{getDict(l).notFound.h1}</h1> : <h2>{getDict(l).notFound.h1}</h2>}
+          <p>{getDict(l).notFound.text}</p>
+          <p><a class="btn btn--primary" href={pagePath(l)}>{getDict(l).notFound.home}</a></p>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>

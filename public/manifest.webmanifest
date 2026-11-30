@@ -1,0 +1,13 @@
+{
+  "name": "Bible Word: AI Study & Notes",
+  "short_name": "Bible Word",
+  "description": "Read the Bible, record your church service for an AI study, and pray together.",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#FFF8F6",
+  "theme_color": "#B90039",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

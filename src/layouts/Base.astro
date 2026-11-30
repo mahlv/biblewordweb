@@ -1,0 +1,103 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getDict, langs, defaultLang, pagePath, type Lang, type PageKey } from '../i18n';
+import garamond700 from '@fontsource/eb-garamond/files/eb-garamond-latin-700-normal.woff2?url';
+import jakarta400 from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2?url';
+import jakarta600 from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-600-normal.woff2?url';
+import { APP_NAME, APP_STORE_TITLE, ANDROID_PACKAGE, BASE_PATH, GOOGLE_PLAY_URL } from '../config';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+  title: string;
+  description: string;
+  jsonLd?: boolean;
+  noindex?: boolean;
+  /** For the 404 page, which has no language alternates. */
+  single?: boolean;
+}
+const { lang, page, title, description, jsonLd = false, noindex = false, single = false } = Astro.props;
+const t = getDict(lang);
+const site = Astro.site!;
+const base = BASE_PATH.replace(/\/$/, '');
+const canonical = new URL(pagePath(lang, page), site).toString();
+const ogImage = new URL(`${base}/og.png`, site).toString();
+const others = langs.filter((l) => l !== lang);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: APP_STORE_TITLE,
+  alternateName: APP_NAME,
+  operatingSystem: 'Android',
+  applicationCategory: 'LifestyleApplication',
+  description: t.meta.home.description,
+  url: new URL(pagePath(lang), site).toString(),
+  downloadUrl: GOOGLE_PLAY_URL,
+  installUrl: GOOGLE_PLAY_URL,
+  inLanguage: langs.map((l) => getDict(l).htmlLang),
+  identifier: ANDROID_PACKAGE,
+};
+---
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#b90039" />
+    {[garamond700, jakarta400, jakarta600].map((href) => (
+      <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
+    ))}
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    {!single && langs.map((l) => (
+      <link rel="alternate" hreflang={getDict(l).htmlLang} href={new URL(pagePath(l, page), site).toString()} />
+    ))}
+    {!single && <link rel="alternate" hreflang="x-default" href={new URL(pagePath(defaultLang, page), site).toString()} />}
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="icon" href={`${base}/favicon-32.png`} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+    <link rel="manifest" href={`${base}/manifest.webmanifest`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={APP_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={APP_STORE_TITLE} />
+    <meta property="og:locale" content={t.ogLocale} />
+    {others.map((l) => <meta property="og:locale:alternate" content={getDict(l).ogLocale} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.a11y.skip}</a>
+    <Header lang={lang} page={page} />
+    <main id="main"><slot /></main>
+    <Footer lang={lang} />
+    {!single && others.map((l) => (
+      <div class="suggest" hidden data-lang={l} lang={getDict(l).htmlLang} role="status">
+        <span>{getDict(l).a11y.langSuggest} <a href={pagePath(l, page)} hreflang={getDict(l).htmlLang}>{getDict(l).a11y.langSuggestLink}</a></span>
+        <button type="button" aria-label={getDict(l).a11y.dismiss}>×</button>
+      </div>
+    ))}
+    <script is:inline>
+      (function () {
+        var nav = (navigator.language || '').toLowerCase();
+        document.querySelectorAll('.suggest').forEach(function (el) {
+          if (nav.indexOf(el.getAttribute('data-lang')) === 0) el.hidden = false;
+          el.querySelector('button').addEventListener('click', function () { el.hidden = true; });
+        });
+      })();
+    </script>
+  </body>
+</html>
